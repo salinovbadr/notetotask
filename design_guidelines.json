@@ -1,0 +1,192 @@
+{
+  "theme_and_archetype": {
+    "theme": "LIGHT",
+    "archetype": "1 (Organic & Earthy / Editorial Blend)",
+    "description": "An editorial/paper-like aesthetic that mimics a beautiful, high-end notebook. It prioritizes calm focus, functional clarity, and tactile elegance with restrained colors and strong typographic hierarchy."
+  },
+  "typography": {
+    "fonts": {
+      "sans": "Inter",
+      "serif": "Newsreader",
+      "mono": "JetBrains Mono"
+    },
+    "hierarchy": {
+      "h1": {
+        "family": "serif",
+        "size": "text-4xl sm:text-5xl lg:text-6xl",
+        "weight": "font-medium",
+        "spacing": "tracking-tight",
+        "color": "text-[#1F1B16]",
+        "usage": "Page titles, hero headings"
+      },
+      "h2": {
+        "family": "serif",
+        "size": "text-2xl sm:text-3xl lg:text-4xl",
+        "weight": "font-medium",
+        "spacing": "tracking-tight",
+        "color": "text-[#1F1B16]",
+        "usage": "Section titles"
+      },
+      "h3": {
+        "family": "serif",
+        "size": "text-xl sm:text-2xl",
+        "weight": "font-normal",
+        "color": "text-[#1F1B16]",
+        "usage": "Card titles, item titles"
+      },
+      "body": {
+        "family": "sans",
+        "size": "text-base",
+        "weight": "font-normal",
+        "spacing": "tracking-normal",
+        "line_height": "leading-relaxed",
+        "color": "text-[#1F1B16]",
+        "usage": "Descriptions, raw note excerpts, general UI text"
+      },
+      "labels_and_tags": {
+        "family": "mono",
+        "size": "text-xs sm:text-sm",
+        "weight": "font-medium",
+        "spacing": "tracking-wide",
+        "transform": "uppercase",
+        "color": "text-[#1F1B16]/70",
+        "usage": "Metadata, tags, timestamps, overlines, priority/type badges"
+      }
+    }
+  },
+  "color_palette": {
+    "background": {
+      "main": "#f0eee9",
+      "surface": "#FAF7F2",
+      "description": "Main bg is a cream paper color. Surface is slightly lighter off-white for cards and modals."
+    },
+    "text": {
+      "primary": "#1F1B16",
+      "muted": "rgba(31, 27, 22, 0.6)",
+      "description": "Dark ink for maximum readability without the harshness of pure black."
+    },
+    "accent": {
+      "primary": "#D4633A",
+      "hover": "#B7522D",
+      "description": "Terracotta for primary actions, highlights, and critical badges."
+    },
+    "border": {
+      "default": "#D1CEC7",
+      "focus": "#1F1B16",
+      "description": "Subtle gray/beige for thin 1px structural lines."
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous whitespace, asymmetric/left-aligned layouts. Embrace negative space to create a calm, notebook-like environment.",
+    "container": "max-w-5xl mx-auto px-6 sm:px-12",
+    "gaps": "gap-8 or gap-12 between major sections",
+    "borders_and_shadows": {
+      "strategy": "Avoid heavy shadows and AI-slop gradients. Rely on thin 1px borders (`border-[#D1CEC7]`) for structure.",
+      "radius": "rounded-none or max rounded-sm to maintain the paper/editorial feel",
+      "shadows": "shadow-none. If elevation is strictly needed for modals, use a very subtle drop shadow: `shadow-[0_4px_24px_rgba(31,27,22,0.08)]`."
+    }
+  },
+  "component_styles": {
+    "quick_capture_textarea": {
+      "background": "bg-transparent",
+      "border": "border-none focus:ring-0",
+      "text": "text-2xl font-serif text-[#1F1B16] leading-relaxed",
+      "behavior": "Auto-focus on load. Clean, distraction-free. Looks like typing on a blank sheet of paper."
+    },
+    "cards_inbox_items": {
+      "background": "bg-[#FAF7F2]",
+      "border": "border border-[#D1CEC7]",
+      "padding": "p-6",
+      "layout": "Flex column, gap-4",
+      "hover": "hover:bg-white transition-colors duration-200"
+    },
+    "badges_and_tags": {
+      "font": "font-mono text-xs uppercase tracking-wide",
+      "padding": "px-2 py-1",
+      "border": "border border-[#D1CEC7]",
+      "variants": {
+        "default": "text-[#1F1B16]/70",
+        "highlight": "bg-[#D4633A]/10 text-[#D4633A] border-[#D4633A]/30",
+        "urgent": "bg-[#1F1B16] text-[#FAF7F2]"
+      }
+    },
+    "buttons": {
+      "primary": {
+        "background": "bg-[#D4633A]",
+        "text": "text-white font-mono uppercase tracking-wide text-sm",
+        "hover": "hover:bg-[#B7522D]",
+        "padding": "px-6 py-3"
+      },
+      "secondary": {
+        "background": "bg-transparent",
+        "text": "text-[#1F1B16] font-mono uppercase tracking-wide text-sm",
+        "border": "border border-[#1F1B16]",
+        "hover": "hover:bg-[#1F1B16] hover:text-[#FAF7F2]",
+        "padding": "px-6 py-3"
+      },
+      "ghost": {
+        "background": "bg-transparent",
+        "text": "text-[#1F1B16]/70 font-mono text-sm uppercase tracking-wide hover:text-[#D4633A]"
+      }
+    },
+    "inputs_and_forms": {
+      "background": "bg-[#FAF7F2]",
+      "border": "border border-[#D1CEC7] focus-visible:border-[#1F1B16] focus-visible:ring-1 focus-visible:ring-[#1F1B16]",
+      "text": "font-sans text-[#1F1B16]"
+    }
+  },
+  "page_layouts": {
+    "login": {
+      "layout": "Split screen (grid-cols-1 md:grid-cols-2). Left side: Login form, centered vertically, generous padding, solid `#f0eee9` bg. Right side: Editorial texture/image.",
+      "branding": "Large serif logo 'Tangkap' in Newsreader font."
+    },
+    "capture_view": {
+      "layout": "Minimalist center column. Huge input area. Bottom bar or floating action for 'Save (Cmd+Enter)'. Status indicator (saving, saved) in mono font.",
+      "ai_extraction_state": "When extracting, show a subtle pulse or typing effect using monospace font: 'Extracting entities...'"
+    },
+    "inbox_review": {
+      "layout": "1-column list of expanded cards or a 2-column bento grid (`md:grid-cols-2`). Cards display type badge, title (serif), 1-line context, and action buttons (Accept/Edit/Discard) right-aligned.",
+      "expansion": "Clicking a card expands inline to show full raw note and highlighted excerpt (highlight color: bg-[#D4633A]/20)."
+    },
+    "active_tasks": {
+      "layout": "Table-like or dense list layout. Left-aligned typography. Columns for: Status (checkbox), Title, Due Date (mono), Priority (badge). Filters and search at the top in a minimalist toolbar with 1px bottom border."
+    },
+    "settings_profile": {
+      "layout": "Left sidebar for navigation (mono font), main content area on right. Standard form layouts using surface cards."
+    }
+  },
+  "motion_and_interactions": {
+    "transitions": "Subtle and fast. Use standard easing (`ease-in-out`), 150ms-200ms duration. No bouncy spring animations.",
+    "hover_states": "Text colors shift to terracotta or borders darken to pure ink.",
+    "loading": "Use ASCII art spinners or monospace text swapping (e.g., [ - ], [ \\ ], [ | ], [ / ]) instead of circular SVG spinners to fit the editorial theme."
+  },
+  "media_and_images": {
+    "images": [
+      {
+        "category": "login_background_texture",
+        "url": "https://static.prod-images.emergentagent.com/jobs/82164140-c2cf-4ee7-9eec-e231a36a636d/images/0724d856b9f81cf30d8a1debacfc84f295660ae250f8b71a236f142f631a1419.png",
+        "description": "Abstract elegant cream paper texture with subtle warm terracotta lighting, minimal, high-end editorial feel. Best used for the right side of the split-screen login page."
+      },
+      {
+        "category": "empty_state_illustration",
+        "url": "https://static.prod-images.emergentagent.com/jobs/82164140-c2cf-4ee7-9eec-e231a36a636d/images/346582e2c48d71f5252b217742f24eb55c57a6db99a19903a36fb50de3f172cd.png",
+        "description": "Stack of elegant vintage notebooks. Best used for empty states in the Inbox or Tasks lists, masked or faded nicely."
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "stroke_width": "1.5",
+      "style": "Minimalist, no fill, sharp lines if possible to match the editorial feel."
+    }
+  },
+  "testing_attributes": {
+    "rules": "All interactive elements MUST include a data-testid attribute in kebab-case."
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color hex codes provided.",
+    "Configure Tailwind theme to include the custom colors (background-main, surface, text-primary, accent-primary).",
+    "Load Google Fonts: Newsreader (serif), Inter (sans), JetBrains Mono (mono) in index.html or global css.",
+    "Do NOT use drop shadows on cards. Use 1px borders (#D1CEC7).",
+    "Apply `data-testid` to all forms, buttons, and links."
+  ]
+}
