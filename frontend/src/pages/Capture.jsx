@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import api from "../lib/api";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { Sparkles, ArrowRight } from "lucide-react";
 
@@ -13,8 +13,6 @@ export default function Capture() {
   const [items, setItems] = useState([]);
   const [error, setError] = useState(null);
   const taRef = useRef(null);
-  const debounceRef = useRef(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     taRef.current?.focus();
@@ -62,16 +60,6 @@ export default function Capture() {
     setTimeout(tick, 1500);
   };
 
-  // Auto-save after 2s pause (only first time)
-  useEffect(() => {
-    if (savedNoteId) return;
-    if (!text.trim()) return;
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => save(), 2000);
-    return () => debounceRef.current && clearTimeout(debounceRef.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text]);
-
   const handleKeyDown = (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
       e.preventDefault();
@@ -100,7 +88,7 @@ export default function Capture() {
         </div>
         <div className="hidden sm:block tk-overline text-right">
           <div>{new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</div>
-          <div className="mt-1 text-ink-4">CMD/CTRL + ENTER · SAVE</div>
+          <div className="mt-1 text-ink-4">CMD/CTRL + ENTER · TRIAGE</div>
         </div>
       </div>
 
@@ -120,17 +108,17 @@ export default function Capture() {
         {/* Status row */}
         <div className="flex items-center justify-between mt-6 pt-6 border-t border-line">
           <div className="tk-overline" data-testid="capture-status">
-            {status === "idle" && <span>READY · TYPE OR PASTE</span>}
+            {status === "idle" && <span>READY · PRESS TRIAGE WHEN DONE</span>}
             {status === "saving" && <span className="tk-cursor">SAVING</span>}
             {status === "extracting" && <span className="tk-cursor text-terracotta">CLAUDE IS READING YOUR NOTE</span>}
             {status === "done" && <span className="text-terracotta">EXTRACTED · {items.length} ITEM{items.length !== 1 ? "S" : ""}</span>}
             {status === "error" && <span className="text-destructive">ERROR · {error}</span>}
           </div>
 
-          {status === "idle" && (
+          {(status === "idle" || status === "saving") && (
             <button
               onClick={() => save(true)}
-              disabled={!text.trim()}
+              disabled={!text.trim() || status === "saving"}
               className="inline-flex items-center gap-2 bg-ink text-paper px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] hover:bg-terracotta transition-colors disabled:opacity-30 disabled:hover:bg-ink"
               data-testid="capture-save-btn"
             >
